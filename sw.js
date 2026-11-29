@@ -1,6 +1,7 @@
 // Revier 4: Offline-Speicher. App-Seite: zuerst Netz, sonst gespeichert. Karten und Bibliotheken: zuerst gespeichert.
-const APP = 'r4-app-v1', RUN = 'r4-tiles-run', MAXRUN = 3000;
-self.addEventListener('install', () => self.skipWaiting());
+const APP = 'r4-app-v2', RUN = 'r4-tiles-run', MAXRUN = 3000;
+const DOCS = ['jagdkalender-vorne', 'jagdkalender-rueckseite', 'jav-anhang-1', 'jav-anhang-2', 'jav-anhang-3'].map(n => `jagdrecht/${n}.png`);
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(DOCS)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 const isTile = u => u.hostname === 'wmts.geo.admin.ch';
 const isLib = u => ['unpkg.com', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'].includes(u.hostname) || (u.hostname === 'api3.geo.admin.ch' && u.pathname.includes('/legends/'));
